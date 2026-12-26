@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sanyueuy-image-eval"
+version = "0.1.0"
+requires-python = ">=3.10"
+readme = "README.md"
+description = "Compare paired renders locally using composition, color, depth, landmarks and optional vision models."
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["numpy>=1.24","Pillow>=10"]
+
+[project.optional-dependencies]
+vision = ["torch>=2.4", "transformers>=4.47,<5", "safetensors>=0.5"]
+
+[project.scripts]
+image-eval = "image_eval:main"
+
+[project.urls]
+Repository = "https://github.com/sanyueuy/Image-Eval"
+
+[tool.setuptools]
+py-modules = ["image_eval"]
+
+[tool.ruff]
+line-length = 100
